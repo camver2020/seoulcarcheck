@@ -1,0 +1,510 @@
+
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<title>차량 체크리스트 표형식 - 기능 포함</title>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      padding: 24px;
+      background: #ffffff;
+    }
+    .sidebar {
+      width: 240px;
+      float: left;
+      padding-right: 24px;
+    }
+    .sidebar button {
+      display: block;
+      width: 100%;
+      margin: 6px 0;
+      padding: 10px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .content {
+      margin-left: 260px;
+    }
+    .card {
+  overflow-x: hidden;
+      display: none;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.);
+      padding: 16px;
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+    .card.active {
+      display: block;
+    }
+    .card h3 {
+      margin-top: 0;
+    }
+    table.checklist {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+    }
+    table.checklist th, table.checklist td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: left;
+    }
+    table.checklist input[type="text"] {
+  font-family: monospace;
+  width: 8ch;
+  padding: 4px;
+  box-sizing: border-box;
+  width: 100px;
+  max-width: 100%;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    table.checklist input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+    }
+    .button-bar {
+      margin-top: 12px;
+    }
+    .button-bar button {
+      margin-right: 8px;
+      padding: 8px 14px;
+      font-size: 14px;
+    }
+  
+.editable {
+  width: 100px;
+  border: 1px solid #ccc;
+  padding: 4px;
+  font-family: monospace;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+body, .content, .card {
+  background-color: #ffffff !important;
+}
+</style>
+</head>
+<body>
+<div class="sidebar">
+<h2>차량 목록</h2>
+<button onclick="showCard('card_980하1404')">스마트홈 980하1404</button>
+<button onclick="showCard('card_199수4048')">스타리아 199수4048</button>
+<button onclick="showCard('card_199수4062')">스타리아 199수4062</button>
+<button onclick="showCard('card_225라1295')">스타리아 225라1295</button>
+<button onclick="showCard('card_225라1289')">스타리아 225라1289</button>
+<button onclick="showCard('card_308가2447')">스타리아 308가2447</button>
+<button onclick="showCard('card_716나5804')">캠퍼4 716나5804</button>
+<button onclick="showCard('card_716나5812')">캠퍼4 716나5812</button>
+<button onclick="showCard('card_716나5813')">캠퍼4 716나5813</button>
+<button onclick="showCard('card_716나5821')">캠퍼4 716나5821</button>
+<button onclick="showCard('card_716나5826')">캠퍼4 716나5826</button>
+<button onclick="showCard('card_716나5829')">캠퍼4 716나5829</button>
+<button onclick="showCard('card_716나5831')">캠퍼4 716나5831</button>
+<button onclick="showCard('card_716나5832')">캠퍼4 716나5832</button>
+<button onclick="showCard('card_716나5834')">캠퍼4 716나5834</button>
+<button onclick="showCard('card_988수9600')">포레스트 988수9600</button>
+<button onclick="showCard('card_기타')">타 업체 기타</button>
+</div>
+<div class="content">
+<div class="card" id="card_980하1404">
+<button onclick="captureCard('card_980하1404')">📸 현재 화면 캡쳐</button>
+<div class="header">
+<div class="header" style="margin-bottom: 8px;">
+<div style="margin-bottom: 6px;">
+<label for="date" style="display:block; font-weight: bold;">점검일자:</label>
+<input id="date" name="점검일자" placeholder="YYYY-MM-DD" style="font-size: 16px; line-height: 24px; padding: 6px;
+                              box-sizing: border-box; border: 1px solid #ccc;
+                              border-radius: 4px; width: 100%; max-width: 100%;
+                              display: block; vertical-align: middle;" type="text"/>
+</div>
+<div style="font-weight: bold;">점검자: 이종희</div>
+</div>
+</div>
+<h3>스마트홈 - 980하1404</h3>
+<table class="checklist"><tr><th>항목</th><th>내용</th><th>항목</th><th>내용</th></tr><tr><td>키로수(KM)</td><td><div class="editable" contenteditable="true" name="980하1404_키로수"></div></td><td>팝업조명</td><td><input name="980하1404_팝업조명" type="checkbox"/></td></tr><tr><td>요소수(%)</td><td><div class="editable" contenteditable="true" name="980하1404_요소수"></div></td><td>팝업텐트천</td><td><input name="980하1404_팝업텐트천" type="checkbox"/></td></tr><tr><td>주유게이지(%)</td><td><div class="editable" contenteditable="true" name="980하1404_주유게이지"></div></td><td>팝업작동</td><td><input name="980하1404_팝업작동" type="checkbox"/></td></tr><tr><td>워셔액</td><td><input name="980하1404_워셔액" type="checkbox"/></td><td>청수게이지</td><td><input name="980하1404_청수게이지" type="checkbox"/></td></tr><tr><td>하이패스</td><td><input name="980하1404_하이패스" type="checkbox"/></td><td>히터</td><td><input name="980하1404_히터" type="checkbox"/></td></tr><tr><td>타이어</td><td><input name="980하1404_타이어" type="checkbox"/></td><td>개수대</td><td><input name="980하1404_개수대" type="checkbox"/></td></tr><tr><td>전조등</td><td><input name="980하1404_전조등" type="checkbox"/></td><td>미러링</td><td><input name="980하1404_미러링" type="checkbox"/></td></tr><tr><td>후미등</td><td><input name="980하1404_후미등" type="checkbox"/></td><td>냉장고</td><td><input name="980하1404_냉장고" type="checkbox"/></td></tr><tr><td>비상등</td><td><input name="980하1404_비상등" type="checkbox"/></td><td>인버터</td><td><input name="980하1404_인버터" type="checkbox"/></td></tr><tr><td>방향지시등</td><td><input name="980하1404_방향지시등" type="checkbox"/></td><td>내부조명</td><td><input name="980하1404_내부조명" type="checkbox"/></td></tr><tr><td>외부전원선</td><td><input name="980하1404_외부전원선" type="checkbox"/></td><td>샤워기</td><td><input name="980하1404_샤워기" type="checkbox"/></td></tr><tr><td>시동충전</td><td><input name="980하1404_시동충전" type="checkbox"/></td><td>테이블</td><td><input name="980하1404_테이블" type="checkbox"/></td></tr><tr><td>차량냉난방</td><td><input name="980하1404_차량냉난방" type="checkbox"/></td><td>커튼</td><td><input name="980하1404_커튼" type="checkbox"/></td></tr><tr><td>어닝다리</td><td><input name="980하1404_어닝다리" type="checkbox"/></td><td>모기장</td><td><input name="980하1404_모기장" type="checkbox"/></td></tr><tr><td>어닝천</td><td><input name="980하1404_어닝천" type="checkbox"/></td><td>매뉴얼책자</td><td><input name="980하1404_매뉴얼책자" type="checkbox"/></td></tr><tr><td>어닝기울기</td><td><input name="980하1404_어닝기울기" type="checkbox"/></td><td>스티커</td><td><input name="980하1404_스티커" type="checkbox"/></td></tr><tr><td>평탄화</td><td><input name="980하1404_평탄화" type="checkbox"/></td><td>어닝팩</td><td><input name="980하1404_어닝팩" type="checkbox"/></td></tr></table>
+<div class="button-bar">
+<button onclick="checkAll('card_980하1404')">✅ 전체체크</button>
+<button onclick="uncheckAll('card_980하1404')">🧹 전체 해제</button>
+</div>
+</div>
+<div class="card" id="card_199수4048">
+<button onclick="captureCard('card_199수4048')">📸 현재 화면 캡쳐</button>
+<div class="header">
+<div class="header" style="margin-bottom: 8px;">
+<div style="margin-bottom: 6px;">
+<label for="date" style="display:block; font-weight: bold;">점검일자:</label>
+<input id="date" name="점검일자" placeholder="YYYY-MM-DD" style="font-size: 16px; line-height: 24px; padding: 6px;
+                              box-sizing: border-box; border: 1px solid #ccc;
+                              border-radius: 4px; width: 100%; max-width: 100%;
+                              display: block; vertical-align: middle;" type="text"/>
+</div>
+<div style="font-weight: bold;">점검자: 이종희</div>
+</div>
+</div>
+<h3>스타리아 - 199수4048</h3>
+<table class="checklist"><tr><th>항목</th><th>내용</th><th>항목</th><th>내용</th></tr><tr><td>키로수(KM)</td><td><div class="editable" contenteditable="true" name="199수4048_키로수"></div></td><td>팝업조명</td><td><input name="199수4048_팝업조명" type="checkbox"/></td></tr><tr><td>요소수(%)</td><td><div class="editable" contenteditable="true" name="199수4048_요소수"></div></td><td>팝업텐트천</td><td><input name="199수4048_팝업텐트천" type="checkbox"/></td></tr><tr><td>주유게이지(%)</td><td><div class="editable" contenteditable="true" name="199수4048_주유게이지"></div></td><td>팝업작동</td><td><input name="199수4048_팝업작동" type="checkbox"/></td></tr><tr><td>워셔액</td><td><input name="199수4048_워셔액" type="checkbox"/></td><td>청수게이지</td><td><input name="199수4048_청수게이지" type="checkbox"/></td></tr><tr><td>하이패스</td><td><input name="199수4048_하이패스" type="checkbox"/></td><td>히터</td><td><input name="199수4048_히터" type="checkbox"/></td></tr><tr><td>타이어</td><td><input name="199수4048_타이어" type="checkbox"/></td><td>개수대</td><td><input name="199수4048_개수대" type="checkbox"/></td></tr><tr><td>전조등</td><td><input name="199수4048_전조등" type="checkbox"/></td><td>미러링</td><td><input name="199수4048_미러링" type="checkbox"/></td></tr><tr><td>후미등</td><td><input name="199수4048_후미등" type="checkbox"/></td><td>냉장고</td><td><input name="199수4048_냉장고" type="checkbox"/></td></tr><tr><td>비상등</td><td><input name="199수4048_비상등" type="checkbox"/></td><td>인버터</td><td><input name="199수4048_인버터" type="checkbox"/></td></tr><tr><td>방향지시등</td><td><input name="199수4048_방향지시등" type="checkbox"/></td><td>내부조명</td><td><input name="199수4048_내부조명" type="checkbox"/></td></tr><tr><td>외부전원선</td><td><input name="199수4048_외부전원선" type="checkbox"/></td><td>샤워기</td><td><input name="199수4048_샤워기" type="checkbox"/></td></tr><tr><td>시동충전</td><td><input name="199수4048_시동충전" type="checkbox"/></td><td>테이블</td><td><input name="199수4048_테이블" type="checkbox"/></td></tr><tr><td>차량냉난방</td><td><input name="199수4048_차량냉난방" type="checkbox"/></td><td>커튼</td><td><input name="199수4048_커튼" type="checkbox"/></td></tr><tr><td>어닝다리</td><td><input name="199수4048_어닝다리" type="checkbox"/></td><td>모기장</td><td><input name="199수4048_모기장" type="checkbox"/></td></tr><tr><td>어닝천</td><td><input name="199수4048_어닝천" type="checkbox"/></td><td>매뉴얼책자</td><td><input name="199수4048_매뉴얼책자" type="checkbox"/></td></tr><tr><td>어닝기울기</td><td><input name="199수4048_어닝기울기" type="checkbox"/></td><td>스티커</td><td><input name="199수4048_스티커" type="checkbox"/></td></tr><tr><td>평탄화</td><td><input name="199수4048_평탄화" type="checkbox"/></td><td>어닝팩</td><td><input name="199수4048_어닝팩" type="checkbox"/></td></tr></table>
+<div class="button-bar">
+<button onclick="checkAll('card_199수4048')">✅ 전체체크</button>
+<button onclick="uncheckAll('card_199수4048')">🧹 전체 해제</button>
+</div>
+</div>
+<div class="card" id="card_199수4062">
+<button onclick="captureCard('card_199수4062')">📸 현재 화면 캡쳐</button>
+<div class="header">
+<div class="header" style="margin-bottom: 8px;">
+<div style="margin-bottom: 6px;">
+<label for="date" style="display:block; font-weight: bold;">점검일자:</label>
+<input id="date" name="점검일자" placeholder="YYYY-MM-DD" style="font-size: 16px; line-height: 24px; padding: 6px;
+                              box-sizing: border-box; border: 1px solid #ccc;
+                              border-radius: 4px; width: 100%; max-width: 100%;
+                              display: block; vertical-align: middle;" type="text"/>
+</div>
+<div style="font-weight: bold;">점검자: 이종희</div>
+</div>
+</div>
+<h3>스타리아 - 199수4062</h3>
+<table class="checklist"><tr><th>항목</th><th>내용</th><th>항목</th><th>내용</th></tr><tr><td>키로수(KM)</td><td><div class="editable" contenteditable="true" name="199수4062_키로수"></div></td><td>팝업조명</td><td><input name="199수4062_팝업조명" type="checkbox"/></td></tr><tr><td>요소수(%)</td><td><div class="editable" contenteditable="true" name="199수4062_요소수"></div></td><td>팝업텐트천</td><td><input name="199수4062_팝업텐트천" type="checkbox"/></td></tr><tr><td>주유게이지(%)</td><td><div class="editable" contenteditable="true" name="199수4062_주유게이지"></div></td><td>팝업작동</td><td><input name="199수4062_팝업작동" type="checkbox"/></td></tr><tr><td>워셔액</td><td><input name="199수4062_워셔액" type="checkbox"/></td><td>청수게이지</td><td><input name="199수4062_청수게이지" type="checkbox"/></td></tr><tr><td>하이패스</td><td><input name="199수4062_하이패스" type="checkbox"/></td><td>히터</td><td><input name="199수4062_히터" type="checkbox"/></td></tr><tr><td>타이어</td><td><input name="199수4062_타이어" type="checkbox"/></td><td>개수대</td><td><input name="199수4062_개수대" type="checkbox"/></td></tr><tr><td>전조등</td><td><input name="199수4062_전조등" type="checkbox"/></td><td>미러링</td><td><input name="199수4062_미러링" type="checkbox"/></td></tr><tr><td>후미등</td><td><input name="199수4062_후미등" type="checkbox"/></td><td>냉장고</td><td><input name="199수4062_냉장고" type="checkbox"/></td></tr><tr><td>비상등</td><td><input name="199수4062_비상등" type="checkbox"/></td><td>인버터</td><td><input name="199수4062_인버터" type="checkbox"/></td></tr><tr><td>방향지시등</td><td><input name="199수4062_방향지시등" type="checkbox"/></td><td>내부조명</td><td><input name="199수4062_내부조명" type="checkbox"/></td></tr><tr><td>외부전원선</td><td><input name="199수4062_외부전원선" type="checkbox"/></td><td>샤워기</td><td><input name="199수4062_샤워기" type="checkbox"/></td></tr><tr><td>시동충전</td><td><input name="199수4062_시동충전" type="checkbox"/></td><td>테이블</td><td><input name="199수4062_테이블" type="checkbox"/></td></tr><tr><td>차량냉난방</td><td><input name="199수4062_차량냉난방" type="checkbox"/></td><td>커튼</td><td><input name="199수4062_커튼" type="checkbox"/></td></tr><tr><td>어닝다리</td><td><input name="199수4062_어닝다리" type="checkbox"/></td><td>모기장</td><td><input name="199수4062_모기장" type="checkbox"/></td></tr><tr><td>어닝천</td><td><input name="199수4062_어닝천" type="checkbox"/></td><td>매뉴얼책자</td><td><input name="199수4062_매뉴얼책자" type="checkbox"/></td></tr><tr><td>어닝기울기</td><td><input name="199수4062_어닝기울기" type="checkbox"/></td><td>스티커</td><td><input name="199수4062_스티커" type="checkbox"/></td></tr><tr><td>평탄화</td><td><input name="199수4062_평탄화" type="checkbox"/></td><td>어닝팩</td><td><input name="199수4062_어닝팩" type="checkbox"/></td></tr></table>
+<div class="button-bar">
+<button onclick="checkAll('card_199수4062')">✅ 전체체크</button>
+<button onclick="uncheckAll('card_199수4062')">🧹 전체 해제</button>
+</div>
+</div>
+<div class="card" id="card_225라1295">
+<button onclick="captureCard('card_225라1295')">📸 현재 화면 캡쳐</button>
+<div class="header">
+<div class="header" style="margin-bottom: 8px;">
+<div style="margin-bottom: 6px;">
+<label for="date" style="display:block; font-weight: bold;">점검일자:</label>
+<input id="date" name="점검일자" placeholder="YYYY-MM-DD" style="font-size: 16px; line-height: 24px; padding: 6px;
+                              box-sizing: border-box; border: 1px solid #ccc;
+                              border-radius: 4px; width: 100%; max-width: 100%;
+                              display: block; vertical-align: middle;" type="text"/>
+</div>
+<div style="font-weight: bold;">점검자: 이종희</div>
+</div>
+</div>
+<h3>스타리아 - 225라1295</h3>
+<table class="checklist"><tr><th>항목</th><th>내용</th><th>항목</th><th>내용</th></tr><tr><td>키로수(KM)</td><td><div class="editable" contenteditable="true" name="225라1295_키로수"></div></td><td>팝업조명</td><td><input name="225라1295_팝업조명" type="checkbox"/></td></tr><tr><td>요소수(%)</td><td><div class="editable" contenteditable="true" name="225라1295_요소수"></div></td><td>팝업텐트천</td><td><input name="225라1295_팝업텐트천" type="checkbox"/></td></tr><tr><td>주유게이지(%)</td><td><div class="editable" contenteditable="true" name="225라1295_주유게이지"></div></td><td>팝업작동</td><td><input name="225라1295_팝업작동" type="checkbox"/></td></tr><tr><td>워셔액</td><td><input name="225라1295_워셔액" type="checkbox"/></td><td>청수게이지</td><td><input name="225라1295_청수게이지" type="checkbox"/></td></tr><tr><td>하이패스</td><td><input name="225라1295_하이패스" type="checkbox"/></td><td>히터</td><td><input name="225라1295_히터" type="checkbox"/></td></tr><tr><td>타이어</td><td><input name="225라1295_타이어" type="checkbox"/></td><td>개수대</td><td><input name="225라1295_개수대" type="checkbox"/></td></tr><tr><td>전조등</td><td><input name="225라1295_전조등" type="checkbox"/></td><td>미러링</td><td><input name="225라1295_미러링" type="checkbox"/></td></tr><tr><td>후미등</td><td><input name="225라1295_후미등" type="checkbox"/></td><td>냉장고</td><td><input name="225라1295_냉장고" type="checkbox"/></td></tr><tr><td>비상등</td><td><input name="225라1295_비상등" type="checkbox"/></td><td>인버터</td><td><input name="225라1295_인버터" type="checkbox"/></td></tr><tr><td>방향지시등</td><td><input name="225라1295_방향지시등" type="checkbox"/></td><td>내부조명</td><td><input name="225라1295_내부조명" type="checkbox"/></td></tr><tr><td>외부전원선</td><td><input name="225라1295_외부전원선" type="checkbox"/></td><td>샤워기</td><td><input name="225라1295_샤워기" type="checkbox"/></td></tr><tr><td>시동충전</td><td><input name="225라1295_시동충전" type="checkbox"/></td><td>테이블</td><td><input name="225라1295_테이블" type="checkbox"/></td></tr><tr><td>차량냉난방</td><td><input name="225라1295_차량냉난방" type="checkbox"/></td><td>커튼</td><td><input name="225라1295_커튼" type="checkbox"/></td></tr><tr><td>어닝다리</td><td><input name="225라1295_어닝다리" type="checkbox"/></td><td>모기장</td><td><input name="225라1295_모기장" type="checkbox"/></td></tr><tr><td>어닝천</td><td><input name="225라1295_어닝천" type="checkbox"/></td><td>매뉴얼책자</td><td><input name="225라1295_매뉴얼책자" type="checkbox"/></td></tr><tr><td>어닝기울기</td><td><input name="225라1295_어닝기울기" type="checkbox"/></td><td>스티커</td><td><input name="225라1295_스티커" type="checkbox"/></td></tr><tr><td>평탄화</td><td><input name="225라1295_평탄화" type="checkbox"/></td><td>어닝팩</td><td><input name="225라1295_어닝팩" type="checkbox"/></td></tr></table>
+<div class="button-bar">
+<button onclick="checkAll('card_225라1295')">✅ 전체체크</button>
+<button onclick="uncheckAll('card_225라1295')">🧹 전체 해제</button>
+</div>
+</div>
+<div class="card" id="card_225라1289">
+<button onclick="captureCard('card_225라1289')">📸 현재 화면 캡쳐</button>
+<div class="header">
+<div class="header" style="margin-bottom: 8px;">
+<div style="margin-bottom: 6px;">
+<label for="date" style="display:block; font-weight: bold;">점검일자:</label>
+<input id="date" name="점검일자" placeholder="YYYY-MM-DD" style="font-size: 16px; line-height: 24px; padding: 6px;
+                              box-sizing: border-box; border: 1px solid #ccc;
+                              border-radius: 4px; width: 100%; max-width: 100%;
+                              display: block; vertical-align: middle;" type="text"/>
+</div>
+<div style="font-weight: bold;">점검자: 이종희</div>
+</div>
+</div>
+<h3>스타리아 - 225라1289</h3>
+<table class="checklist"><tr><th>항목</th><th>내용</th><th>항목</th><th>내용</th></tr><tr><td>키로수(KM)</td><td><div class="editable" contenteditable="true" name="225라1289_키로수"></div></td><td>팝업조명</td><td><input name="225라1289_팝업조명" type="checkbox"/></td></tr><tr><td>요소수(%)</td><td><div class="editable" contenteditable="true" name="225라1289_요소수"></div></td><td>팝업텐트천</td><td><input name="225라1289_팝업텐트천" type="checkbox"/></td></tr><tr><td>주유게이지(%)</td><td><div class="editable" contenteditable="true" name="225라1289_주유게이지"></div></td><td>팝업작동</td><td><input name="225라1289_팝업작동" type="checkbox"/></td></tr><tr><td>워셔액</td><td><input name="225라1289_워셔액" type="checkbox"/></td><td>청수게이지</td><td><input name="225라1289_청수게이지" type="checkbox"/></td></tr><tr><td>하이패스</td><td><input name="225라1289_하이패스" type="checkbox"/></td><td>히터</td><td><input name="225라1289_히터" type="checkbox"/></td></tr><tr><td>타이어</td><td><input name="225라1289_타이어" type="checkbox"/></td><td>개수대</td><td><input name="225라1289_개수대" type="checkbox"/></td></tr><tr><td>전조등</td><td><input name="225라1289_전조등" type="checkbox"/></td><td>미러링</td><td><input name="225라1289_미러링" type="checkbox"/></td></tr><tr><td>후미등</td><td><input name="225라1289_후미등" type="checkbox"/></td><td>냉장고</td><td><input name="225라1289_냉장고" type="checkbox"/></td></tr><tr><td>비상등</td><td><input name="225라1289_비상등" type="checkbox"/></td><td>인버터</td><td><input name="225라1289_인버터" type="checkbox"/></td></tr><tr><td>방향지시등</td><td><input name="225라1289_방향지시등" type="checkbox"/></td><td>내부조명</td><td><input name="225라1289_내부조명" type="checkbox"/></td></tr><tr><td>외부전원선</td><td><input name="225라1289_외부전원선" type="checkbox"/></td><td>샤워기</td><td><input name="225라1289_샤워기" type="checkbox"/></td></tr><tr><td>시동충전</td><td><input name="225라1289_시동충전" type="checkbox"/></td><td>테이블</td><td><input name="225라1289_테이블" type="checkbox"/></td></tr><tr><td>차량냉난방</td><td><input name="225라1289_차량냉난방" type="checkbox"/></td><td>커튼</td><td><input name="225라1289_커튼" type="checkbox"/></td></tr><tr><td>어닝다리</td><td><input name="225라1289_어닝다리" type="checkbox"/></td><td>모기장</td><td><input name="225라1289_모기장" type="checkbox"/></td></tr><tr><td>어닝천</td><td><input name="225라1289_어닝천" type="checkbox"/></td><td>매뉴얼책자</td><td><input name="225라1289_매뉴얼책자" type="checkbox"/></td></tr><tr><td>어닝기울기</td><td><input name="225라1289_어닝기울기" type="checkbox"/></td><td>스티커</td><td><input name="225라1289_스티커" type="checkbox"/></td></tr><tr><td>평탄화</td><td><input name="225라1289_평탄화" type="checkbox"/></td><td>어닝팩</td><td><input name="225라1289_어닝팩" type="checkbox"/></td></tr></table>
+<div class="button-bar">
+<button onclick="checkAll('card_225라1289')">✅ 전체체크</button>
+<button onclick="uncheckAll('card_225라1289')">🧹 전체 해제</button>
+</div>
+</div>
+<div class="card" id="card_308가2447">
+<button onclick="captureCard('card_308가2447')">📸 현재 화면 캡쳐</button>
+<div class="header">
+<div class="header" style="margin-bottom: 8px;">
+<div style="margin-bottom: 6px;">
+<label for="date" style="display:block; font-weight: bold;">점검일자:</label>
+<input id="date" name="점검일자" placeholder="YYYY-MM-DD" style="font-size: 16px; line-height: 24px; padding: 6px;
+                              box-sizing: border-box; border: 1px solid #ccc;
+                              border-radius: 4px; width: 100%; max-width: 100%;
+                              display: block; vertical-align: middle;" type="text"/>
+</div>
+<div style="font-weight: bold;">점검자: 이종희</div>
+</div>
+</div>
+<h3>스타리아 - 308가2447</h3>
+<table class="checklist"><tr><th>항목</th><th>내용</th><th>항목</th><th>내용</th></tr><tr><td>키로수(KM)</td><td><div class="editable" contenteditable="true" name="308가2447_키로수"></div></td><td>팝업조명</td><td><input name="308가2447_팝업조명" type="checkbox"/></td></tr><tr><td>요소수(%)</td><td><div class="editable" contenteditable="true" name="308가2447_요소수"></div></td><td>팝업텐트천</td><td><input name="308가2447_팝업텐트천" type="checkbox"/></td></tr><tr><td>주유게이지(%)</td><td><div class="editable" contenteditable="true" name="308가2447_주유게이지"></div></td><td>팝업작동</td><td><input name="308가2447_팝업작동" type="checkbox"/></td></tr><tr><td>워셔액</td><td><input name="308가2447_워셔액" type="checkbox"/></td><td>청수게이지</td><td><input name="308가2447_청수게이지" type="checkbox"/></td></tr><tr><td>하이패스</td><td><input name="308가2447_하이패스" type="checkbox"/></td><td>히터</td><td><input name="308가2447_히터" type="checkbox"/></td></tr><tr><td>타이어</td><td><input name="308가2447_타이어" type="checkbox"/></td><td>개수대</td><td><input name="308가2447_개수대" type="checkbox"/></td></tr><tr><td>전조등</td><td><input name="308가2447_전조등" type="checkbox"/></td><td>미러링</td><td><input name="308가2447_미러링" type="checkbox"/></td></tr><tr><td>후미등</td><td><input name="308가2447_후미등" type="checkbox"/></td><td>냉장고</td><td><input name="308가2447_냉장고" type="checkbox"/></td></tr><tr><td>비상등</td><td><input name="308가2447_비상등" type="checkbox"/></td><td>인버터</td><td><input name="308가2447_인버터" type="checkbox"/></td></tr><tr><td>방향지시등</td><td><input name="308가2447_방향지시등" type="checkbox"/></td><td>내부조명</td><td><input name="308가2447_내부조명" type="checkbox"/></td></tr><tr><td>외부전원선</td><td><input name="308가2447_외부전원선" type="checkbox"/></td><td>샤워기</td><td><input name="308가2447_샤워기" type="checkbox"/></td></tr><tr><td>시동충전</td><td><input name="308가2447_시동충전" type="checkbox"/></td><td>테이블</td><td><input name="308가2447_테이블" type="checkbox"/></td></tr><tr><td>차량냉난방</td><td><input name="308가2447_차량냉난방" type="checkbox"/></td><td>커튼</td><td><input name="308가2447_커튼" type="checkbox"/></td></tr><tr><td>어닝다리</td><td><input name="308가2447_어닝다리" type="checkbox"/></td><td>모기장</td><td><input name="308가2447_모기장" type="checkbox"/></td></tr><tr><td>어닝천</td><td><input name="308가2447_어닝천" type="checkbox"/></td><td>매뉴얼책자</td><td><input name="308가2447_매뉴얼책자" type="checkbox"/></td></tr><tr><td>어닝기울기</td><td><input name="308가2447_어닝기울기" type="checkbox"/></td><td>스티커</td><td><input name="308가2447_스티커" type="checkbox"/></td></tr><tr><td>평탄화</td><td><input name="308가2447_평탄화" type="checkbox"/></td><td>어닝팩</td><td><input name="308가2447_어닝팩" type="checkbox"/></td></tr></table>
+<div class="button-bar">
+<button onclick="checkAll('card_308가2447')">✅ 전체체크</button>
+<button onclick="uncheckAll('card_308가2447')">🧹 전체 해제</button>
+</div>
+</div>
+<div class="card" id="card_716나5804">
+<button onclick="captureCard('card_716나5804')">📸 현재 화면 캡쳐</button>
+<div class="header">
+<div class="header" style="margin-bottom: 8px;">
+<div style="margin-bottom: 6px;">
+<label for="date" style="display:block; font-weight: bold;">점검일자:</label>
+<input id="date" name="점검일자" placeholder="YYYY-MM-DD" style="font-size: 16px; line-height: 24px; padding: 6px;
+                              box-sizing: border-box; border: 1px solid #ccc;
+                              border-radius: 4px; width: 100%; max-width: 100%;
+                              display: block; vertical-align: middle;" type="text"/>
+</div>
+<div style="font-weight: bold;">점검자: 이종희</div>
+</div>
+</div>
+<h3>캠퍼4 - 716나5804</h3>
+<table class="checklist"><tr><th>항목</th><th>내용</th><th>항목</th><th>내용</th></tr><tr><td>키로수(KM)</td><td><div class="editable" contenteditable="true" name="716나5804_키로수"></div></td><td>팝업조명</td><td><input name="716나5804_팝업조명" type="checkbox"/></td></tr><tr><td>요소수(%)</td><td><div class="editable" contenteditable="true" name="716나5804_요소수"></div></td><td>팝업텐트천</td><td><input name="716나5804_팝업텐트천" type="checkbox"/></td></tr><tr><td>주유게이지(%)</td><td><div class="editable" contenteditable="true" name="716나5804_주유게이지"></div></td><td>팝업작동</td><td><input name="716나5804_팝업작동" type="checkbox"/></td></tr><tr><td>워셔액</td><td><input name="716나5804_워셔액" type="checkbox"/></td><td>청수게이지</td><td><input name="716나5804_청수게이지" type="checkbox"/></td></tr><tr><td>하이패스</td><td><input name="716나5804_하이패스" type="checkbox"/></td><td>히터</td><td><input name="716나5804_히터" type="checkbox"/></td></tr><tr><td>타이어</td><td><input name="716나5804_타이어" type="checkbox"/></td><td>개수대</td><td><input name="716나5804_개수대" type="checkbox"/></td></tr><tr><td>전조등</td><td><input name="716나5804_전조등" type="checkbox"/></td><td>미러링</td><td><input name="716나5804_미러링" type="checkbox"/></td></tr><tr><td>후미등</td><td><input name="716나5804_후미등" type="checkbox"/></td><td>냉장고</td><td><input name="716나5804_냉장고" type="checkbox"/></td></tr><tr><td>비상등</td><td><input name="716나5804_비상등" type="checkbox"/></td><td>인버터</td><td><input name="716나5804_인버터" type="checkbox"/></td></tr><tr><td>방향지시등</td><td><input name="716나5804_방향지시등" type="checkbox"/></td><td>내부조명</td><td><input name="716나5804_내부조명" type="checkbox"/></td></tr><tr><td>외부전원선</td><td><input name="716나5804_외부전원선" type="checkbox"/></td><td>샤워기</td><td><input name="716나5804_샤워기" type="checkbox"/></td></tr><tr><td>시동충전</td><td><input name="716나5804_시동충전" type="checkbox"/></td><td>테이블</td><td><input name="716나5804_테이블" type="checkbox"/></td></tr><tr><td>차량냉난방</td><td><input name="716나5804_차량냉난방" type="checkbox"/></td><td>커튼</td><td><input name="716나5804_커튼" type="checkbox"/></td></tr><tr><td>어닝다리</td><td><input name="716나5804_어닝다리" type="checkbox"/></td><td>모기장</td><td><input name="716나5804_모기장" type="checkbox"/></td></tr><tr><td>어닝천</td><td><input name="716나5804_어닝천" type="checkbox"/></td><td>매뉴얼책자</td><td><input name="716나5804_매뉴얼책자" type="checkbox"/></td></tr><tr><td>어닝기울기</td><td><input name="716나5804_어닝기울기" type="checkbox"/></td><td>스티커</td><td><input name="716나5804_스티커" type="checkbox"/></td></tr><tr><td>평탄화</td><td><input name="716나5804_평탄화" type="checkbox"/></td><td>어닝팩</td><td><input name="716나5804_어닝팩" type="checkbox"/></td></tr></table>
+<div class="button-bar">
+<button onclick="checkAll('card_716나5804')">✅ 전체체크</button>
+<button onclick="uncheckAll('card_716나5804')">🧹 전체 해제</button>
+</div>
+</div>
+<div class="card" id="card_716나5812">
+<button onclick="captureCard('card_716나5812')">📸 현재 화면 캡쳐</button>
+<div class="header">
+<div class="header" style="margin-bottom: 8px;">
+<div style="margin-bottom: 6px;">
+<label for="date" style="display:block; font-weight: bold;">점검일자:</label>
+<input id="date" name="점검일자" placeholder="YYYY-MM-DD" style="font-size: 16px; line-height: 24px; padding: 6px;
+                              box-sizing: border-box; border: 1px solid #ccc;
+                              border-radius: 4px; width: 100%; max-width: 100%;
+                              display: block; vertical-align: middle;" type="text"/>
+</div>
+<div style="font-weight: bold;">점검자: 이종희</div>
+</div>
+</div>
+<h3>캠퍼4 - 716나5812</h3>
+<table class="checklist"><tr><th>항목</th><th>내용</th><th>항목</th><th>내용</th></tr><tr><td>키로수(KM)</td><td><div class="editable" contenteditable="true" name="716나5812_키로수"></div></td><td>팝업조명</td><td><input name="716나5812_팝업조명" type="checkbox"/></td></tr><tr><td>요소수(%)</td><td><div class="editable" contenteditable="true" name="716나5812_요소수"></div></td><td>팝업텐트천</td><td><input name="716나5812_팝업텐트천" type="checkbox"/></td></tr><tr><td>주유게이지(%)</td><td><div class="editable" contenteditable="true" name="716나5812_주유게이지"></div></td><td>팝업작동</td><td><input name="716나5812_팝업작동" type="checkbox"/></td></tr><tr><td>워셔액</td><td><input name="716나5812_워셔액" type="checkbox"/></td><td>청수게이지</td><td><input name="716나5812_청수게이지" type="checkbox"/></td></tr><tr><td>하이패스</td><td><input name="716나5812_하이패스" type="checkbox"/></td><td>히터</td><td><input name="716나5812_히터" type="checkbox"/></td></tr><tr><td>타이어</td><td><input name="716나5812_타이어" type="checkbox"/></td><td>개수대</td><td><input name="716나5812_개수대" type="checkbox"/></td></tr><tr><td>전조등</td><td><input name="716나5812_전조등" type="checkbox"/></td><td>미러링</td><td><input name="716나5812_미러링" type="checkbox"/></td></tr><tr><td>후미등</td><td><input name="716나5812_후미등" type="checkbox"/></td><td>냉장고</td><td><input name="716나5812_냉장고" type="checkbox"/></td></tr><tr><td>비상등</td><td><input name="716나5812_비상등" type="checkbox"/></td><td>인버터</td><td><input name="716나5812_인버터" type="checkbox"/></td></tr><tr><td>방향지시등</td><td><input name="716나5812_방향지시등" type="checkbox"/></td><td>내부조명</td><td><input name="716나5812_내부조명" type="checkbox"/></td></tr><tr><td>외부전원선</td><td><input name="716나5812_외부전원선" type="checkbox"/></td><td>샤워기</td><td><input name="716나5812_샤워기" type="checkbox"/></td></tr><tr><td>시동충전</td><td><input name="716나5812_시동충전" type="checkbox"/></td><td>테이블</td><td><input name="716나5812_테이블" type="checkbox"/></td></tr><tr><td>차량냉난방</td><td><input name="716나5812_차량냉난방" type="checkbox"/></td><td>커튼</td><td><input name="716나5812_커튼" type="checkbox"/></td></tr><tr><td>어닝다리</td><td><input name="716나5812_어닝다리" type="checkbox"/></td><td>모기장</td><td><input name="716나5812_모기장" type="checkbox"/></td></tr><tr><td>어닝천</td><td><input name="716나5812_어닝천" type="checkbox"/></td><td>매뉴얼책자</td><td><input name="716나5812_매뉴얼책자" type="checkbox"/></td></tr><tr><td>어닝기울기</td><td><input name="716나5812_어닝기울기" type="checkbox"/></td><td>스티커</td><td><input name="716나5812_스티커" type="checkbox"/></td></tr><tr><td>평탄화</td><td><input name="716나5812_평탄화" type="checkbox"/></td><td>어닝팩</td><td><input name="716나5812_어닝팩" type="checkbox"/></td></tr></table>
+<div class="button-bar">
+<button onclick="checkAll('card_716나5812')">✅ 전체체크</button>
+<button onclick="uncheckAll('card_716나5812')">🧹 전체 해제</button>
+</div>
+</div>
+<div class="card" id="card_716나5813">
+<button onclick="captureCard('card_716나5813')">📸 현재 화면 캡쳐</button>
+<div class="header">
+<div class="header" style="margin-bottom: 8px;">
+<div style="margin-bottom: 6px;">
+<label for="date" style="display:block; font-weight: bold;">점검일자:</label>
+<input id="date" name="점검일자" placeholder="YYYY-MM-DD" style="font-size: 16px; line-height: 24px; padding: 6px;
+                              box-sizing: border-box; border: 1px solid #ccc;
+                              border-radius: 4px; width: 100%; max-width: 100%;
+                              display: block; vertical-align: middle;" type="text"/>
+</div>
+<div style="font-weight: bold;">점검자: 이종희</div>
+</div>
+</div>
+<h3>캠퍼4 - 716나5813</h3>
+<table class="checklist"><tr><th>항목</th><th>내용</th><th>항목</th><th>내용</th></tr><tr><td>키로수(KM)</td><td><div class="editable" contenteditable="true" name="716나5813_키로수"></div></td><td>팝업조명</td><td><input name="716나5813_팝업조명" type="checkbox"/></td></tr><tr><td>요소수(%)</td><td><div class="editable" contenteditable="true" name="716나5813_요소수"></div></td><td>팝업텐트천</td><td><input name="716나5813_팝업텐트천" type="checkbox"/></td></tr><tr><td>주유게이지(%)</td><td><div class="editable" contenteditable="true" name="716나5813_주유게이지"></div></td><td>팝업작동</td><td><input name="716나5813_팝업작동" type="checkbox"/></td></tr><tr><td>워셔액</td><td><input name="716나5813_워셔액" type="checkbox"/></td><td>청수게이지</td><td><input name="716나5813_청수게이지" type="checkbox"/></td></tr><tr><td>하이패스</td><td><input name="716나5813_하이패스" type="checkbox"/></td><td>히터</td><td><input name="716나5813_히터" type="checkbox"/></td></tr><tr><td>타이어</td><td><input name="716나5813_타이어" type="checkbox"/></td><td>개수대</td><td><input name="716나5813_개수대" type="checkbox"/></td></tr><tr><td>전조등</td><td><input name="716나5813_전조등" type="checkbox"/></td><td>미러링</td><td><input name="716나5813_미러링" type="checkbox"/></td></tr><tr><td>후미등</td><td><input name="716나5813_후미등" type="checkbox"/></td><td>냉장고</td><td><input name="716나5813_냉장고" type="checkbox"/></td></tr><tr><td>비상등</td><td><input name="716나5813_비상등" type="checkbox"/></td><td>인버터</td><td><input name="716나5813_인버터" type="checkbox"/></td></tr><tr><td>방향지시등</td><td><input name="716나5813_방향지시등" type="checkbox"/></td><td>내부조명</td><td><input name="716나5813_내부조명" type="checkbox"/></td></tr><tr><td>외부전원선</td><td><input name="716나5813_외부전원선" type="checkbox"/></td><td>샤워기</td><td><input name="716나5813_샤워기" type="checkbox"/></td></tr><tr><td>시동충전</td><td><input name="716나5813_시동충전" type="checkbox"/></td><td>테이블</td><td><input name="716나5813_테이블" type="checkbox"/></td></tr><tr><td>차량냉난방</td><td><input name="716나5813_차량냉난방" type="checkbox"/></td><td>커튼</td><td><input name="716나5813_커튼" type="checkbox"/></td></tr><tr><td>어닝다리</td><td><input name="716나5813_어닝다리" type="checkbox"/></td><td>모기장</td><td><input name="716나5813_모기장" type="checkbox"/></td></tr><tr><td>어닝천</td><td><input name="716나5813_어닝천" type="checkbox"/></td><td>매뉴얼책자</td><td><input name="716나5813_매뉴얼책자" type="checkbox"/></td></tr><tr><td>어닝기울기</td><td><input name="716나5813_어닝기울기" type="checkbox"/></td><td>스티커</td><td><input name="716나5813_스티커" type="checkbox"/></td></tr><tr><td>평탄화</td><td><input name="716나5813_평탄화" type="checkbox"/></td><td>어닝팩</td><td><input name="716나5813_어닝팩" type="checkbox"/></td></tr></table>
+<div class="button-bar">
+<button onclick="checkAll('card_716나5813')">✅ 전체체크</button>
+<button onclick="uncheckAll('card_716나5813')">🧹 전체 해제</button>
+</div>
+</div>
+<div class="card" id="card_716나5821">
+<button onclick="captureCard('card_716나5821')">📸 현재 화면 캡쳐</button>
+<div class="header">
+<div class="header" style="margin-bottom: 8px;">
+<div style="margin-bottom: 6px;">
+<label for="date" style="display:block; font-weight: bold;">점검일자:</label>
+<input id="date" name="점검일자" placeholder="YYYY-MM-DD" style="font-size: 16px; line-height: 24px; padding: 6px;
+                              box-sizing: border-box; border: 1px solid #ccc;
+                              border-radius: 4px; width: 100%; max-width: 100%;
+                              display: block; vertical-align: middle;" type="text"/>
+</div>
+<div style="font-weight: bold;">점검자: 이종희</div>
+</div>
+</div>
+<h3>캠퍼4 - 716나5821</h3>
+<table class="checklist"><tr><th>항목</th><th>내용</th><th>항목</th><th>내용</th></tr><tr><td>키로수(KM)</td><td><div class="editable" contenteditable="true" name="716나5821_키로수"></div></td><td>팝업조명</td><td><input name="716나5821_팝업조명" type="checkbox"/></td></tr><tr><td>요소수(%)</td><td><div class="editable" contenteditable="true" name="716나5821_요소수"></div></td><td>팝업텐트천</td><td><input name="716나5821_팝업텐트천" type="checkbox"/></td></tr><tr><td>주유게이지(%)</td><td><div class="editable" contenteditable="true" name="716나5821_주유게이지"></div></td><td>팝업작동</td><td><input name="716나5821_팝업작동" type="checkbox"/></td></tr><tr><td>워셔액</td><td><input name="716나5821_워셔액" type="checkbox"/></td><td>청수게이지</td><td><input name="716나5821_청수게이지" type="checkbox"/></td></tr><tr><td>하이패스</td><td><input name="716나5821_하이패스" type="checkbox"/></td><td>히터</td><td><input name="716나5821_히터" type="checkbox"/></td></tr><tr><td>타이어</td><td><input name="716나5821_타이어" type="checkbox"/></td><td>개수대</td><td><input name="716나5821_개수대" type="checkbox"/></td></tr><tr><td>전조등</td><td><input name="716나5821_전조등" type="checkbox"/></td><td>미러링</td><td><input name="716나5821_미러링" type="checkbox"/></td></tr><tr><td>후미등</td><td><input name="716나5821_후미등" type="checkbox"/></td><td>냉장고</td><td><input name="716나5821_냉장고" type="checkbox"/></td></tr><tr><td>비상등</td><td><input name="716나5821_비상등" type="checkbox"/></td><td>인버터</td><td><input name="716나5821_인버터" type="checkbox"/></td></tr><tr><td>방향지시등</td><td><input name="716나5821_방향지시등" type="checkbox"/></td><td>내부조명</td><td><input name="716나5821_내부조명" type="checkbox"/></td></tr><tr><td>외부전원선</td><td><input name="716나5821_외부전원선" type="checkbox"/></td><td>샤워기</td><td><input name="716나5821_샤워기" type="checkbox"/></td></tr><tr><td>시동충전</td><td><input name="716나5821_시동충전" type="checkbox"/></td><td>테이블</td><td><input name="716나5821_테이블" type="checkbox"/></td></tr><tr><td>차량냉난방</td><td><input name="716나5821_차량냉난방" type="checkbox"/></td><td>커튼</td><td><input name="716나5821_커튼" type="checkbox"/></td></tr><tr><td>어닝다리</td><td><input name="716나5821_어닝다리" type="checkbox"/></td><td>모기장</td><td><input name="716나5821_모기장" type="checkbox"/></td></tr><tr><td>어닝천</td><td><input name="716나5821_어닝천" type="checkbox"/></td><td>매뉴얼책자</td><td><input name="716나5821_매뉴얼책자" type="checkbox"/></td></tr><tr><td>어닝기울기</td><td><input name="716나5821_어닝기울기" type="checkbox"/></td><td>스티커</td><td><input name="716나5821_스티커" type="checkbox"/></td></tr><tr><td>평탄화</td><td><input name="716나5821_평탄화" type="checkbox"/></td><td>어닝팩</td><td><input name="716나5821_어닝팩" type="checkbox"/></td></tr></table>
+<div class="button-bar">
+<button onclick="checkAll('card_716나5821')">✅ 전체체크</button>
+<button onclick="uncheckAll('card_716나5821')">🧹 전체 해제</button>
+</div>
+</div>
+<div class="card" id="card_716나5826">
+<button onclick="captureCard('card_716나5826')">📸 현재 화면 캡쳐</button>
+<div class="header">
+<div class="header" style="margin-bottom: 8px;">
+<div style="margin-bottom: 6px;">
+<label for="date" style="display:block; font-weight: bold;">점검일자:</label>
+<input id="date" name="점검일자" placeholder="YYYY-MM-DD" style="font-size: 16px; line-height: 24px; padding: 6px;
+                              box-sizing: border-box; border: 1px solid #ccc;
+                              border-radius: 4px; width: 100%; max-width: 100%;
+                              display: block; vertical-align: middle;" type="text"/>
+</div>
+<div style="font-weight: bold;">점검자: 이종희</div>
+</div>
+</div>
+<h3>캠퍼4 - 716나5826</h3>
+<table class="checklist"><tr><th>항목</th><th>내용</th><th>항목</th><th>내용</th></tr><tr><td>키로수(KM)</td><td><div class="editable" contenteditable="true" name="716나5826_키로수"></div></td><td>팝업조명</td><td><input name="716나5826_팝업조명" type="checkbox"/></td></tr><tr><td>요소수(%)</td><td><div class="editable" contenteditable="true" name="716나5826_요소수"></div></td><td>팝업텐트천</td><td><input name="716나5826_팝업텐트천" type="checkbox"/></td></tr><tr><td>주유게이지(%)</td><td><div class="editable" contenteditable="true" name="716나5826_주유게이지"></div></td><td>팝업작동</td><td><input name="716나5826_팝업작동" type="checkbox"/></td></tr><tr><td>워셔액</td><td><input name="716나5826_워셔액" type="checkbox"/></td><td>청수게이지</td><td><input name="716나5826_청수게이지" type="checkbox"/></td></tr><tr><td>하이패스</td><td><input name="716나5826_하이패스" type="checkbox"/></td><td>히터</td><td><input name="716나5826_히터" type="checkbox"/></td></tr><tr><td>타이어</td><td><input name="716나5826_타이어" type="checkbox"/></td><td>개수대</td><td><input name="716나5826_개수대" type="checkbox"/></td></tr><tr><td>전조등</td><td><input name="716나5826_전조등" type="checkbox"/></td><td>미러링</td><td><input name="716나5826_미러링" type="checkbox"/></td></tr><tr><td>후미등</td><td><input name="716나5826_후미등" type="checkbox"/></td><td>냉장고</td><td><input name="716나5826_냉장고" type="checkbox"/></td></tr><tr><td>비상등</td><td><input name="716나5826_비상등" type="checkbox"/></td><td>인버터</td><td><input name="716나5826_인버터" type="checkbox"/></td></tr><tr><td>방향지시등</td><td><input name="716나5826_방향지시등" type="checkbox"/></td><td>내부조명</td><td><input name="716나5826_내부조명" type="checkbox"/></td></tr><tr><td>외부전원선</td><td><input name="716나5826_외부전원선" type="checkbox"/></td><td>샤워기</td><td><input name="716나5826_샤워기" type="checkbox"/></td></tr><tr><td>시동충전</td><td><input name="716나5826_시동충전" type="checkbox"/></td><td>테이블</td><td><input name="716나5826_테이블" type="checkbox"/></td></tr><tr><td>차량냉난방</td><td><input name="716나5826_차량냉난방" type="checkbox"/></td><td>커튼</td><td><input name="716나5826_커튼" type="checkbox"/></td></tr><tr><td>어닝다리</td><td><input name="716나5826_어닝다리" type="checkbox"/></td><td>모기장</td><td><input name="716나5826_모기장" type="checkbox"/></td></tr><tr><td>어닝천</td><td><input name="716나5826_어닝천" type="checkbox"/></td><td>매뉴얼책자</td><td><input name="716나5826_매뉴얼책자" type="checkbox"/></td></tr><tr><td>어닝기울기</td><td><input name="716나5826_어닝기울기" type="checkbox"/></td><td>스티커</td><td><input name="716나5826_스티커" type="checkbox"/></td></tr><tr><td>평탄화</td><td><input name="716나5826_평탄화" type="checkbox"/></td><td>어닝팩</td><td><input name="716나5826_어닝팩" type="checkbox"/></td></tr></table>
+<div class="button-bar">
+<button onclick="checkAll('card_716나5826')">✅ 전체체크</button>
+<button onclick="uncheckAll('card_716나5826')">🧹 전체 해제</button>
+</div>
+</div>
+<div class="card" id="card_716나5829">
+<button onclick="captureCard('card_716나5829')">📸 현재 화면 캡쳐</button>
+<div class="header">
+<div class="header" style="margin-bottom: 8px;">
+<div style="margin-bottom: 6px;">
+<label for="date" style="display:block; font-weight: bold;">점검일자:</label>
+<input id="date" name="점검일자" placeholder="YYYY-MM-DD" style="font-size: 16px; line-height: 24px; padding: 6px;
+                              box-sizing: border-box; border: 1px solid #ccc;
+                              border-radius: 4px; width: 100%; max-width: 100%;
+                              display: block; vertical-align: middle;" type="text"/>
+</div>
+<div style="font-weight: bold;">점검자: 이종희</div>
+</div>
+</div>
+<h3>캠퍼4 - 716나5829</h3>
+<table class="checklist"><tr><th>항목</th><th>내용</th><th>항목</th><th>내용</th></tr><tr><td>키로수(KM)</td><td><div class="editable" contenteditable="true" name="716나5829_키로수"></div></td><td>팝업조명</td><td><input name="716나5829_팝업조명" type="checkbox"/></td></tr><tr><td>요소수(%)</td><td><div class="editable" contenteditable="true" name="716나5829_요소수"></div></td><td>팝업텐트천</td><td><input name="716나5829_팝업텐트천" type="checkbox"/></td></tr><tr><td>주유게이지(%)</td><td><div class="editable" contenteditable="true" name="716나5829_주유게이지"></div></td><td>팝업작동</td><td><input name="716나5829_팝업작동" type="checkbox"/></td></tr><tr><td>워셔액</td><td><input name="716나5829_워셔액" type="checkbox"/></td><td>청수게이지</td><td><input name="716나5829_청수게이지" type="checkbox"/></td></tr><tr><td>하이패스</td><td><input name="716나5829_하이패스" type="checkbox"/></td><td>히터</td><td><input name="716나5829_히터" type="checkbox"/></td></tr><tr><td>타이어</td><td><input name="716나5829_타이어" type="checkbox"/></td><td>개수대</td><td><input name="716나5829_개수대" type="checkbox"/></td></tr><tr><td>전조등</td><td><input name="716나5829_전조등" type="checkbox"/></td><td>미러링</td><td><input name="716나5829_미러링" type="checkbox"/></td></tr><tr><td>후미등</td><td><input name="716나5829_후미등" type="checkbox"/></td><td>냉장고</td><td><input name="716나5829_냉장고" type="checkbox"/></td></tr><tr><td>비상등</td><td><input name="716나5829_비상등" type="checkbox"/></td><td>인버터</td><td><input name="716나5829_인버터" type="checkbox"/></td></tr><tr><td>방향지시등</td><td><input name="716나5829_방향지시등" type="checkbox"/></td><td>내부조명</td><td><input name="716나5829_내부조명" type="checkbox"/></td></tr><tr><td>외부전원선</td><td><input name="716나5829_외부전원선" type="checkbox"/></td><td>샤워기</td><td><input name="716나5829_샤워기" type="checkbox"/></td></tr><tr><td>시동충전</td><td><input name="716나5829_시동충전" type="checkbox"/></td><td>테이블</td><td><input name="716나5829_테이블" type="checkbox"/></td></tr><tr><td>차량냉난방</td><td><input name="716나5829_차량냉난방" type="checkbox"/></td><td>커튼</td><td><input name="716나5829_커튼" type="checkbox"/></td></tr><tr><td>어닝다리</td><td><input name="716나5829_어닝다리" type="checkbox"/></td><td>모기장</td><td><input name="716나5829_모기장" type="checkbox"/></td></tr><tr><td>어닝천</td><td><input name="716나5829_어닝천" type="checkbox"/></td><td>매뉴얼책자</td><td><input name="716나5829_매뉴얼책자" type="checkbox"/></td></tr><tr><td>어닝기울기</td><td><input name="716나5829_어닝기울기" type="checkbox"/></td><td>스티커</td><td><input name="716나5829_스티커" type="checkbox"/></td></tr><tr><td>평탄화</td><td><input name="716나5829_평탄화" type="checkbox"/></td><td>어닝팩</td><td><input name="716나5829_어닝팩" type="checkbox"/></td></tr></table>
+<div class="button-bar">
+<button onclick="checkAll('card_716나5829')">✅ 전체체크</button>
+<button onclick="uncheckAll('card_716나5829')">🧹 전체 해제</button>
+</div>
+</div>
+<div class="card" id="card_716나5831">
+<button onclick="captureCard('card_716나5831')">📸 현재 화면 캡쳐</button>
+<div class="header">
+<div class="header" style="margin-bottom: 8px;">
+<div style="margin-bottom: 6px;">
+<label for="date" style="display:block; font-weight: bold;">점검일자:</label>
+<input id="date" name="점검일자" placeholder="YYYY-MM-DD" style="font-size: 16px; line-height: 24px; padding: 6px;
+                              box-sizing: border-box; border: 1px solid #ccc;
+                              border-radius: 4px; width: 100%; max-width: 100%;
+                              display: block; vertical-align: middle;" type="text"/>
+</div>
+<div style="font-weight: bold;">점검자: 이종희</div>
+</div>
+</div>
+<h3>캠퍼4 - 716나5831</h3>
+<table class="checklist"><tr><th>항목</th><th>내용</th><th>항목</th><th>내용</th></tr><tr><td>키로수(KM)</td><td><div class="editable" contenteditable="true" name="716나5831_키로수"></div></td><td>팝업조명</td><td><input name="716나5831_팝업조명" type="checkbox"/></td></tr><tr><td>요소수(%)</td><td><div class="editable" contenteditable="true" name="716나5831_요소수"></div></td><td>팝업텐트천</td><td><input name="716나5831_팝업텐트천" type="checkbox"/></td></tr><tr><td>주유게이지(%)</td><td><div class="editable" contenteditable="true" name="716나5831_주유게이지"></div></td><td>팝업작동</td><td><input name="716나5831_팝업작동" type="checkbox"/></td></tr><tr><td>워셔액</td><td><input name="716나5831_워셔액" type="checkbox"/></td><td>청수게이지</td><td><input name="716나5831_청수게이지" type="checkbox"/></td></tr><tr><td>하이패스</td><td><input name="716나5831_하이패스" type="checkbox"/></td><td>히터</td><td><input name="716나5831_히터" type="checkbox"/></td></tr><tr><td>타이어</td><td><input name="716나5831_타이어" type="checkbox"/></td><td>개수대</td><td><input name="716나5831_개수대" type="checkbox"/></td></tr><tr><td>전조등</td><td><input name="716나5831_전조등" type="checkbox"/></td><td>미러링</td><td><input name="716나5831_미러링" type="checkbox"/></td></tr><tr><td>후미등</td><td><input name="716나5831_후미등" type="checkbox"/></td><td>냉장고</td><td><input name="716나5831_냉장고" type="checkbox"/></td></tr><tr><td>비상등</td><td><input name="716나5831_비상등" type="checkbox"/></td><td>인버터</td><td><input name="716나5831_인버터" type="checkbox"/></td></tr><tr><td>방향지시등</td><td><input name="716나5831_방향지시등" type="checkbox"/></td><td>내부조명</td><td><input name="716나5831_내부조명" type="checkbox"/></td></tr><tr><td>외부전원선</td><td><input name="716나5831_외부전원선" type="checkbox"/></td><td>샤워기</td><td><input name="716나5831_샤워기" type="checkbox"/></td></tr><tr><td>시동충전</td><td><input name="716나5831_시동충전" type="checkbox"/></td><td>테이블</td><td><input name="716나5831_테이블" type="checkbox"/></td></tr><tr><td>차량냉난방</td><td><input name="716나5831_차량냉난방" type="checkbox"/></td><td>커튼</td><td><input name="716나5831_커튼" type="checkbox"/></td></tr><tr><td>어닝다리</td><td><input name="716나5831_어닝다리" type="checkbox"/></td><td>모기장</td><td><input name="716나5831_모기장" type="checkbox"/></td></tr><tr><td>어닝천</td><td><input name="716나5831_어닝천" type="checkbox"/></td><td>매뉴얼책자</td><td><input name="716나5831_매뉴얼책자" type="checkbox"/></td></tr><tr><td>어닝기울기</td><td><input name="716나5831_어닝기울기" type="checkbox"/></td><td>스티커</td><td><input name="716나5831_스티커" type="checkbox"/></td></tr><tr><td>평탄화</td><td><input name="716나5831_평탄화" type="checkbox"/></td><td>어닝팩</td><td><input name="716나5831_어닝팩" type="checkbox"/></td></tr></table>
+<div class="button-bar">
+<button onclick="checkAll('card_716나5831')">✅ 전체체크</button>
+<button onclick="uncheckAll('card_716나5831')">🧹 전체 해제</button>
+</div>
+</div>
+<div class="card" id="card_716나5832">
+<button onclick="captureCard('card_716나5832')">📸 현재 화면 캡쳐</button>
+<div class="header">
+<div class="header" style="margin-bottom: 8px;">
+<div style="margin-bottom: 6px;">
+<label for="date" style="display:block; font-weight: bold;">점검일자:</label>
+<input id="date" name="점검일자" placeholder="YYYY-MM-DD" style="font-size: 16px; line-height: 24px; padding: 6px;
+                              box-sizing: border-box; border: 1px solid #ccc;
+                              border-radius: 4px; width: 100%; max-width: 100%;
+                              display: block; vertical-align: middle;" type="text"/>
+</div>
+<div style="font-weight: bold;">점검자: 이종희</div>
+</div>
+</div>
+<h3>캠퍼4 - 716나5832</h3>
+<table class="checklist"><tr><th>항목</th><th>내용</th><th>항목</th><th>내용</th></tr><tr><td>키로수(KM)</td><td><div class="editable" contenteditable="true" name="716나5832_키로수"></div></td><td>팝업조명</td><td><input name="716나5832_팝업조명" type="checkbox"/></td></tr><tr><td>요소수(%)</td><td><div class="editable" contenteditable="true" name="716나5832_요소수"></div></td><td>팝업텐트천</td><td><input name="716나5832_팝업텐트천" type="checkbox"/></td></tr><tr><td>주유게이지(%)</td><td><div class="editable" contenteditable="true" name="716나5832_주유게이지"></div></td><td>팝업작동</td><td><input name="716나5832_팝업작동" type="checkbox"/></td></tr><tr><td>워셔액</td><td><input name="716나5832_워셔액" type="checkbox"/></td><td>청수게이지</td><td><input name="716나5832_청수게이지" type="checkbox"/></td></tr><tr><td>하이패스</td><td><input name="716나5832_하이패스" type="checkbox"/></td><td>히터</td><td><input name="716나5832_히터" type="checkbox"/></td></tr><tr><td>타이어</td><td><input name="716나5832_타이어" type="checkbox"/></td><td>개수대</td><td><input name="716나5832_개수대" type="checkbox"/></td></tr><tr><td>전조등</td><td><input name="716나5832_전조등" type="checkbox"/></td><td>미러링</td><td><input name="716나5832_미러링" type="checkbox"/></td></tr><tr><td>후미등</td><td><input name="716나5832_후미등" type="checkbox"/></td><td>냉장고</td><td><input name="716나5832_냉장고" type="checkbox"/></td></tr><tr><td>비상등</td><td><input name="716나5832_비상등" type="checkbox"/></td><td>인버터</td><td><input name="716나5832_인버터" type="checkbox"/></td></tr><tr><td>방향지시등</td><td><input name="716나5832_방향지시등" type="checkbox"/></td><td>내부조명</td><td><input name="716나5832_내부조명" type="checkbox"/></td></tr><tr><td>외부전원선</td><td><input name="716나5832_외부전원선" type="checkbox"/></td><td>샤워기</td><td><input name="716나5832_샤워기" type="checkbox"/></td></tr><tr><td>시동충전</td><td><input name="716나5832_시동충전" type="checkbox"/></td><td>테이블</td><td><input name="716나5832_테이블" type="checkbox"/></td></tr><tr><td>차량냉난방</td><td><input name="716나5832_차량냉난방" type="checkbox"/></td><td>커튼</td><td><input name="716나5832_커튼" type="checkbox"/></td></tr><tr><td>어닝다리</td><td><input name="716나5832_어닝다리" type="checkbox"/></td><td>모기장</td><td><input name="716나5832_모기장" type="checkbox"/></td></tr><tr><td>어닝천</td><td><input name="716나5832_어닝천" type="checkbox"/></td><td>매뉴얼책자</td><td><input name="716나5832_매뉴얼책자" type="checkbox"/></td></tr><tr><td>어닝기울기</td><td><input name="716나5832_어닝기울기" type="checkbox"/></td><td>스티커</td><td><input name="716나5832_스티커" type="checkbox"/></td></tr><tr><td>평탄화</td><td><input name="716나5832_평탄화" type="checkbox"/></td><td>어닝팩</td><td><input name="716나5832_어닝팩" type="checkbox"/></td></tr></table>
+<div class="button-bar">
+<button onclick="checkAll('card_716나5832')">✅ 전체체크</button>
+<button onclick="uncheckAll('card_716나5832')">🧹 전체 해제</button>
+</div>
+</div>
+<div class="card" id="card_716나5834">
+<button onclick="captureCard('card_716나5834')">📸 현재 화면 캡쳐</button>
+<div class="header">
+<div class="header" style="margin-bottom: 8px;">
+<div style="margin-bottom: 6px;">
+<label for="date" style="display:block; font-weight: bold;">점검일자:</label>
+<input id="date" name="점검일자" placeholder="YYYY-MM-DD" style="font-size: 16px; line-height: 24px; padding: 6px;
+                              box-sizing: border-box; border: 1px solid #ccc;
+                              border-radius: 4px; width: 100%; max-width: 100%;
+                              display: block; vertical-align: middle;" type="text"/>
+</div>
+<div style="font-weight: bold;">점검자: 이종희</div>
+</div>
+</div>
+<h3>캠퍼4 - 716나5834</h3>
+<table class="checklist"><tr><th>항목</th><th>내용</th><th>항목</th><th>내용</th></tr><tr><td>키로수(KM)</td><td><div class="editable" contenteditable="true" name="716나5834_키로수"></div></td><td>팝업조명</td><td><input name="716나5834_팝업조명" type="checkbox"/></td></tr><tr><td>요소수(%)</td><td><div class="editable" contenteditable="true" name="716나5834_요소수"></div></td><td>팝업텐트천</td><td><input name="716나5834_팝업텐트천" type="checkbox"/></td></tr><tr><td>주유게이지(%)</td><td><div class="editable" contenteditable="true" name="716나5834_주유게이지"></div></td><td>팝업작동</td><td><input name="716나5834_팝업작동" type="checkbox"/></td></tr><tr><td>워셔액</td><td><input name="716나5834_워셔액" type="checkbox"/></td><td>청수게이지</td><td><input name="716나5834_청수게이지" type="checkbox"/></td></tr><tr><td>하이패스</td><td><input name="716나5834_하이패스" type="checkbox"/></td><td>히터</td><td><input name="716나5834_히터" type="checkbox"/></td></tr><tr><td>타이어</td><td><input name="716나5834_타이어" type="checkbox"/></td><td>개수대</td><td><input name="716나5834_개수대" type="checkbox"/></td></tr><tr><td>전조등</td><td><input name="716나5834_전조등" type="checkbox"/></td><td>미러링</td><td><input name="716나5834_미러링" type="checkbox"/></td></tr><tr><td>후미등</td><td><input name="716나5834_후미등" type="checkbox"/></td><td>냉장고</td><td><input name="716나5834_냉장고" type="checkbox"/></td></tr><tr><td>비상등</td><td><input name="716나5834_비상등" type="checkbox"/></td><td>인버터</td><td><input name="716나5834_인버터" type="checkbox"/></td></tr><tr><td>방향지시등</td><td><input name="716나5834_방향지시등" type="checkbox"/></td><td>내부조명</td><td><input name="716나5834_내부조명" type="checkbox"/></td></tr><tr><td>외부전원선</td><td><input name="716나5834_외부전원선" type="checkbox"/></td><td>샤워기</td><td><input name="716나5834_샤워기" type="checkbox"/></td></tr><tr><td>시동충전</td><td><input name="716나5834_시동충전" type="checkbox"/></td><td>테이블</td><td><input name="716나5834_테이블" type="checkbox"/></td></tr><tr><td>차량냉난방</td><td><input name="716나5834_차량냉난방" type="checkbox"/></td><td>커튼</td><td><input name="716나5834_커튼" type="checkbox"/></td></tr><tr><td>어닝다리</td><td><input name="716나5834_어닝다리" type="checkbox"/></td><td>모기장</td><td><input name="716나5834_모기장" type="checkbox"/></td></tr><tr><td>어닝천</td><td><input name="716나5834_어닝천" type="checkbox"/></td><td>매뉴얼책자</td><td><input name="716나5834_매뉴얼책자" type="checkbox"/></td></tr><tr><td>어닝기울기</td><td><input name="716나5834_어닝기울기" type="checkbox"/></td><td>스티커</td><td><input name="716나5834_스티커" type="checkbox"/></td></tr><tr><td>평탄화</td><td><input name="716나5834_평탄화" type="checkbox"/></td><td>어닝팩</td><td><input name="716나5834_어닝팩" type="checkbox"/></td></tr></table>
+<div class="button-bar">
+<button onclick="checkAll('card_716나5834')">✅ 전체체크</button>
+<button onclick="uncheckAll('card_716나5834')">🧹 전체 해제</button>
+</div>
+</div>
+<div class="card" id="card_988수9600">
+<button onclick="captureCard('card_988수9600')">📸 현재 화면 캡쳐</button>
+<div class="header">
+<div class="header" style="margin-bottom: 8px;">
+<div style="margin-bottom: 6px;">
+<label for="date" style="display:block; font-weight: bold;">점검일자:</label>
+<input id="date" name="점검일자" placeholder="YYYY-MM-DD" style="font-size: 16px; line-height: 24px; padding: 6px;
+                              box-sizing: border-box; border: 1px solid #ccc;
+                              border-radius: 4px; width: 100%; max-width: 100%;
+                              display: block; vertical-align: middle;" type="text"/>
+</div>
+<div style="font-weight: bold;">점검자: 이종희</div>
+</div>
+</div>
+<h3>포레스트 - 988수9600</h3>
+<table class="checklist"><tr><th>항목</th><th>내용</th><th>항목</th><th>내용</th></tr><tr><td>키로수(KM)</td><td><div class="editable" contenteditable="true" name="988수9600_키로수"></div></td><td>팝업조명</td><td><input name="988수9600_팝업조명" type="checkbox"/></td></tr><tr><td>요소수(%)</td><td><div class="editable" contenteditable="true" name="988수9600_요소수"></div></td><td>팝업텐트천</td><td><input name="988수9600_팝업텐트천" type="checkbox"/></td></tr><tr><td>주유게이지(%)</td><td><div class="editable" contenteditable="true" name="988수9600_주유게이지"></div></td><td>팝업작동</td><td><input name="988수9600_팝업작동" type="checkbox"/></td></tr><tr><td>워셔액</td><td><input name="988수9600_워셔액" type="checkbox"/></td><td>청수게이지</td><td><input name="988수9600_청수게이지" type="checkbox"/></td></tr><tr><td>하이패스</td><td><input name="988수9600_하이패스" type="checkbox"/></td><td>히터</td><td><input name="988수9600_히터" type="checkbox"/></td></tr><tr><td>타이어</td><td><input name="988수9600_타이어" type="checkbox"/></td><td>개수대</td><td><input name="988수9600_개수대" type="checkbox"/></td></tr><tr><td>전조등</td><td><input name="988수9600_전조등" type="checkbox"/></td><td>미러링</td><td><input name="988수9600_미러링" type="checkbox"/></td></tr><tr><td>후미등</td><td><input name="988수9600_후미등" type="checkbox"/></td><td>냉장고</td><td><input name="988수9600_냉장고" type="checkbox"/></td></tr><tr><td>비상등</td><td><input name="988수9600_비상등" type="checkbox"/></td><td>인버터</td><td><input name="988수9600_인버터" type="checkbox"/></td></tr><tr><td>방향지시등</td><td><input name="988수9600_방향지시등" type="checkbox"/></td><td>내부조명</td><td><input name="988수9600_내부조명" type="checkbox"/></td></tr><tr><td>외부전원선</td><td><input name="988수9600_외부전원선" type="checkbox"/></td><td>샤워기</td><td><input name="988수9600_샤워기" type="checkbox"/></td></tr><tr><td>시동충전</td><td><input name="988수9600_시동충전" type="checkbox"/></td><td>테이블</td><td><input name="988수9600_테이블" type="checkbox"/></td></tr><tr><td>차량냉난방</td><td><input name="988수9600_차량냉난방" type="checkbox"/></td><td>커튼</td><td><input name="988수9600_커튼" type="checkbox"/></td></tr><tr><td>어닝다리</td><td><input name="988수9600_어닝다리" type="checkbox"/></td><td>모기장</td><td><input name="988수9600_모기장" type="checkbox"/></td></tr><tr><td>어닝천</td><td><input name="988수9600_어닝천" type="checkbox"/></td><td>매뉴얼책자</td><td><input name="988수9600_매뉴얼책자" type="checkbox"/></td></tr><tr><td>어닝기울기</td><td><input name="988수9600_어닝기울기" type="checkbox"/></td><td>스티커</td><td><input name="988수9600_스티커" type="checkbox"/></td></tr><tr><td>평탄화</td><td><input name="988수9600_평탄화" type="checkbox"/></td><td>어닝팩</td><td><input name="988수9600_어닝팩" type="checkbox"/></td></tr></table>
+<div class="button-bar">
+<button onclick="checkAll('card_988수9600')">✅ 전체체크</button>
+<button onclick="uncheckAll('card_988수9600')">🧹 전체 해제</button>
+</div>
+</div>
+<div class="card" id="card_기타">
+<button onclick="captureCard('card_기타')">📸 현재 화면 캡쳐</button>
+<div class="header">
+<div class="header" style="margin-bottom: 8px;">
+<div style="margin-bottom: 6px;">
+<label for="date" style="display:block; font-weight: bold;">점검일자:</label>
+<input id="date" name="점검일자" placeholder="YYYY-MM-DD" style="font-size: 16px; line-height: 24px; padding: 6px;
+                              box-sizing: border-box; border: 1px solid #ccc;
+                              border-radius: 4px; width: 100%; max-width: 100%;
+                              display: block; vertical-align: middle;" type="text"/>
+</div>
+<div style="font-weight: bold;">점검자: 이종희</div>
+</div>
+</div>
+<h3>타 업체 - 기타</h3>
+<table class="checklist"><tr><th>항목</th><th>내용</th><th>항목</th><th>내용</th></tr><tr><td>키로수(KM)</td><td><div class="editable" contenteditable="true" name="기타_키로수"></div></td><td>팝업조명</td><td><input name="기타_팝업조명" type="checkbox"/></td></tr><tr><td>요소수(%)</td><td><div class="editable" contenteditable="true" name="기타_요소수"></div></td><td>팝업텐트천</td><td><input name="기타_팝업텐트천" type="checkbox"/></td></tr><tr><td>주유게이지(%)</td><td><div class="editable" contenteditable="true" name="기타_주유게이지"></div></td><td>팝업작동</td><td><input name="기타_팝업작동" type="checkbox"/></td></tr><tr><td>워셔액</td><td><input name="기타_워셔액" type="checkbox"/></td><td>청수게이지</td><td><input name="기타_청수게이지" type="checkbox"/></td></tr><tr><td>하이패스</td><td><input name="기타_하이패스" type="checkbox"/></td><td>히터</td><td><input name="기타_히터" type="checkbox"/></td></tr><tr><td>타이어</td><td><input name="기타_타이어" type="checkbox"/></td><td>개수대</td><td><input name="기타_개수대" type="checkbox"/></td></tr><tr><td>전조등</td><td><input name="기타_전조등" type="checkbox"/></td><td>미러링</td><td><input name="기타_미러링" type="checkbox"/></td></tr><tr><td>후미등</td><td><input name="기타_후미등" type="checkbox"/></td><td>냉장고</td><td><input name="기타_냉장고" type="checkbox"/></td></tr><tr><td>비상등</td><td><input name="기타_비상등" type="checkbox"/></td><td>인버터</td><td><input name="기타_인버터" type="checkbox"/></td></tr><tr><td>방향지시등</td><td><input name="기타_방향지시등" type="checkbox"/></td><td>내부조명</td><td><input name="기타_내부조명" type="checkbox"/></td></tr><tr><td>외부전원선</td><td><input name="기타_외부전원선" type="checkbox"/></td><td>샤워기</td><td><input name="기타_샤워기" type="checkbox"/></td></tr><tr><td>시동충전</td><td><input name="기타_시동충전" type="checkbox"/></td><td>테이블</td><td><input name="기타_테이블" type="checkbox"/></td></tr><tr><td>차량냉난방</td><td><input name="기타_차량냉난방" type="checkbox"/></td><td>커튼</td><td><input name="기타_커튼" type="checkbox"/></td></tr><tr><td>어닝다리</td><td><input name="기타_어닝다리" type="checkbox"/></td><td>모기장</td><td><input name="기타_모기장" type="checkbox"/></td></tr><tr><td>어닝천</td><td><input name="기타_어닝천" type="checkbox"/></td><td>매뉴얼책자</td><td><input name="기타_매뉴얼책자" type="checkbox"/></td></tr><tr><td>어닝기울기</td><td><input name="기타_어닝기울기" type="checkbox"/></td><td>스티커</td><td><input name="기타_스티커" type="checkbox"/></td></tr><tr><td>평탄화</td><td><input name="기타_평탄화" type="checkbox"/></td><td>어닝팩</td><td><input name="기타_어닝팩" type="checkbox"/></td></tr></table>
+<div class="button-bar">
+<button onclick="checkAll('card_기타')">✅ 전체체크</button>
+<button onclick="uncheckAll('card_기타')">🧹 전체 해제</button>
+</div>
+</div>
+</div>
+<script>
+    function showCard(id) {
+      document.querySelectorAll('.card').forEach(card => card.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function captureCard(id) {
+      const el = document.getElementById(id);
+      html2canvas(el, { scrollY: -window.scrollY, backgroundColor: '#ffffff' }).then(canvas => {
+        const link = document.createElement("a");
+        link.download = id + ".png";
+        link.href = canvas.toDataURL();
+        link.click();
+      });
+    }
+
+    function checkAll(id) {
+      document.querySelectorAll(`#${id} input[type="checkbox"]`).forEach(cb => cb.checked = true);
+    }
+
+    function uncheckAll(id) {
+      document.querySelectorAll(`#${id} input[type="checkbox"]`).forEach(cb => cb.checked = false);
+    }
+
+    function saveCard(id) {
+      const inputs = document.querySelectorAll(`#${id} input`);
+      const result = {};
+      inputs.forEach(input => {
+        result[input.name] = input.type === "checkbox" ? input.checked : input.value;
+      });
+      console.log("저장 결과:", id, result);
+      alert(`저장 완료: ${id}`);
+    }
+  </script>
+</body>
+</html>
